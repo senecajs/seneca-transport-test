@@ -56,6 +56,26 @@ part of this release.
   `repo-publish` scripts removed.
 * Documentation reorganized following the Diátaxis structure (see
   `docs/`); the package now includes `docs/` and `CHANGES.md`.
+* Without `settings.script`, a test function still creates a lab script
+  with `require('@hapi/lab').script()`, which is not a dependency of this
+  package. If `@hapi/lab` is not installed, the call now fails with
+  `seneca-transport-test: settings.script is not set and @hapi/lab is
+  not installed: pass require('node:test') or a @hapi/lab script as
+  settings.script`, with the load error as `cause`. A project that
+  passes a script does not need `@hapi/lab`.
+* The repository's own tests run only on the Node.js test runner
+  (`node:test`) with `node:assert/strict`. The four cases that
+  `test/lab.test.js` ran under lab now run in `test/lab-script.test.js`,
+  registered on a stand-in with the shape of a lab script, so the
+  projects that still pass a lab script stay covered. Two new tests
+  check the default lab script, with `@hapi/lab` resolved to a fixture
+  or to nothing. `@hapi/lab` is removed from the development
+  dependencies, and the `test-lab` and `test-node` scripts are replaced
+  by `npm test` and `npm run test-some`. The repository has an `.nvmrc`
+  that selects Node.js 24.
+* The node:test guide runs every test file with
+  `node --test "test/*.test.js"` instead of `node --test test/`, which
+  fails on Node.js 24.
 
 ## 1.0.0
 

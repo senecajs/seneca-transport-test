@@ -115,17 +115,24 @@ new features please get in touch.
 
 ### Running the tests
 
-The repository's own tests run every case against `@seneca/transport`,
-over web and tcp, under lab and under node:test:
+The repository's own tests run on the Node.js test runner
+(`node:test`) with `node:assert/strict`. They run every case against
+`@seneca/transport`, over web and tcp, with the `node:test` module as
+the script (`test/node.test.js`), and with a stand-in that has the shape
+of a lab script (`test/lab-script.test.js`), for the projects that still
+pass one. `test/lab-script.test.js` also checks the default lab script,
+with `@hapi/lab` replaced by a fixture, since it is not a dependency:
 
 ```sh
 npm install
 npm test
 ```
 
-`npm run test-lab` and `npm run test-node` run one runner each, and
-`npm run coverage` writes a lab coverage report to `coverage.html`.
-Use Node.js 24 or later. The development dependencies are
+`TEST_PATTERN='<pattern>' npm run test-some` runs the tests whose names
+match, and `npm run coverage` prints a coverage report of
+`transport-test.js`.
+Use Node.js 24 or later (`.nvmrc` selects 24). The development
+dependencies are
 `seneca@^4.0.0` and `@seneca/transport@^9.0.0`. To test against
 another Seneca build, run
 `npm install --no-save <tarball, or seneca@version>` and `npm test`,

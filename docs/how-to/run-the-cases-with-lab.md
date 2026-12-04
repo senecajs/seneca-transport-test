@@ -68,7 +68,10 @@ exports.lab = TransportTest.basictest({ seneca: make, type: 'mytype', port: 1020
 
 Each call makes its own script, and lab runs only the one exported as
 `lab`, so this form suits one suite per file. In this form
-`@hapi/lab` must be installed in your project.
+`@hapi/lab` must be installed in your project: it is not a dependency
+of `@seneca/transport-test`. Without it the call fails with
+`seneca-transport-test: settings.script is not set and @hapi/lab is not
+installed`.
 
 ## 5. Timeouts and leak detection
 

@@ -68,7 +68,7 @@ with the page that documents it.
 | `service not closed within <timeout>ms` | error | [Errors](reference/api.md#errors), [Diagnose a failing case](how-to/diagnose-a-failing-case.md) |
 | Default timeout 5555 ms | constant | [Settings](reference/settings.md#timeout) |
 | Single instance for both sides (version 1.0 call shape) | compatibility | [API](reference/api.md#compatibility-with-version-10) |
-| `npm test`, `npm run test-lab`, `npm run test-node`, `npm run coverage` | repository scripts | [README](../README.md#contributing) |
+| `npm test`, `npm run test-some`, `npm run coverage` | repository scripts | [README](../README.md#contributing) |
 
 ## Other documents
 

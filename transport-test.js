@@ -204,6 +204,29 @@ function is_seneca (x) {
     'function' === typeof x.close
 }
 
+// The script when settings.script is not given: a new @hapi/lab script.
+// @hapi/lab is required only here, and is not a dependency of this
+// package, so a project that passes the node:test module or its own lab
+// script does not need it installed.
+function default_script () {
+  var Lab
+
+  try {
+    Lab = require('@hapi/lab')
+  } catch (err) {
+    if ('MODULE_NOT_FOUND' !== err.code ||
+      !/'@hapi\/lab'/.test(err.message)) {
+      throw err
+    }
+
+    throw new Error('seneca-transport-test: settings.script is not set and ' +
+      "@hapi/lab is not installed: pass require('node:test') or a " +
+      '@hapi/lab script as settings.script', {cause: err})
+  }
+
+  return Lab.script()
+}
+
 // Resolve the settings shared by all test functions.
 function make_context (settings) {
   settings = settings || {}
@@ -233,12 +256,7 @@ function make_context (settings) {
     return instance
   }
 
-  var script = settings.script
-
-  if (null == script) {
-    // Lab is only loaded when no script is given.
-    script = require('@hapi/lab').script()
-  }
+  var script = null == settings.script ? default_script() : settings.script
 
   var timeout = null == settings.timeout ? DEFAULT_TIMEOUT : settings.timeout
 
