@@ -2,8 +2,8 @@
 'use strict'
 
 // The repository's own test, under node:test: the same cases as
-// test/lab.test.js, with the node:test module as the script.
-// Run with: node --test test/node.test.js
+// test/lab-script.test.js, with the node:test module as the script.
+// Run with: npm test
 
 const script = require('node:test')
 

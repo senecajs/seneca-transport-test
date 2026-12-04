@@ -46,6 +46,7 @@ The functions raise these errors. Every message starts with
 | ------- | ----- | --------- |
 | `settings.seneca must be a Seneca instance or a function that returns a new Seneca instance` | `settings.seneca` is missing, or is neither a function nor an object with the `act`, `use` and `close` methods. | The function call itself (thrown). |
 | `settings.client must be a Seneca instance` | `settings.client` is given but lacks the `act`, `use` or `close` methods. | The function call itself (thrown). |
+| `settings.script is not set and @hapi/lab is not installed: pass require('node:test') or a @hapi/lab script as settings.script` | `settings.script` is not given, so a lab script is needed, and `@hapi/lab` cannot be loaded. The load error is the `cause`. | The function call itself (thrown). |
 | `the settings.seneca function must return a new Seneca instance` | The `settings.seneca` function returned something without those methods. | The `before` hook (service) or the case (client). |
 | `service not ready within <timeout>ms` | The service instance did not become ready: a listen hook did not reply. | The `before` hook. |
 | `client not closed within <timeout>ms` | A case timed out, and closing its client in the `after` hook did not call back. | The `after` hook. |

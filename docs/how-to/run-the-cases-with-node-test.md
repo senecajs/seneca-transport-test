@@ -40,8 +40,9 @@ only when `script` is not given, so it does not need to be installed.
 node --test test/standard.test.js
 ```
 
-Or run every test file: `node --test test/`. Running the file with
-plain `node` also works. A complete example is in
+Or run every test file: `node --test "test/*.test.js"` (Node.js 24
+does not accept a directory such as `test/` there; Node.js 26 does).
+Running the file with plain `node` also works. A complete example is in
 [examples/memory-transport-node.test.js](../examples/memory-transport-node.test.js),
 and the [tutorial](../tutorials/getting-started.md) shows its output.
 
@@ -81,7 +82,7 @@ Until the transport is fixed, let node:test end the process once the
 tests are done:
 
 ```sh
-node --test --test-force-exit test/
+node --test --test-force-exit "test/*.test.js"
 ```
 
 This repository's own tests, with @seneca/transport 9.0.0 on seneca
