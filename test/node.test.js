@@ -26,7 +26,7 @@ Shared.basicpintest({ seneca: Support.make, script, type: 'tcp', port: 10731 })
 
 // Settings validation and teardown, with a stand-in script that records the
 // hooks and the case body instead of running them.
-const Assert = require('node:assert')
+const Assert = require('node:assert/strict')
 
 function record () {
   const hooks = {}

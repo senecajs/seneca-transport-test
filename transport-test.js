@@ -2,7 +2,7 @@
 
 'use strict'
 
-var Assert = require('assert')
+var Assert = require('node:assert/strict')
 
 // Default limit, in milliseconds, for each test case and for the service to
 // become ready or to close. Lab uses 2000 by default; node:test has no limit.
@@ -75,9 +75,11 @@ function call (seneca, msg, expected, done, next) {
 
     try {
       if (null == expected) {
-        Assert.equal(null, out)
+        // A reply with no result may arrive as null or undefined, depending
+        // on the transport, so either counts as empty.
+        Assert.ok(null == out, 'expected an empty reply, got ' + JSON.stringify(out))
       } else {
-        Assert.equal(expected, JSON.stringify(out))
+        Assert.equal(JSON.stringify(out), expected)
       }
     } catch (e) {
       return done(e)
@@ -107,7 +109,7 @@ function foo_run (seneca, type, port, done) {
 
           setTimeout(function () {
             try {
-              Assert.equal(v, fafmap[k])
+              Assert.equal(fafmap[k], v)
             } catch (e) {
               return done(e)
             }

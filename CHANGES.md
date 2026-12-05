@@ -76,6 +76,10 @@ part of this release.
 * The node:test guide runs every test file with
   `node --test "test/*.test.js"` instead of `node --test test/`, which
   fails on Node.js 24.
+* The cases check replies with `node:assert/strict` in place of the
+  loose `assert`. A reply is compared as JSON text as before, and an
+  empty reply may be `null` or `undefined`, as before.
+  `test/node.test.js` loads `node:assert/strict` too.
 
 ## 1.0.0
 
