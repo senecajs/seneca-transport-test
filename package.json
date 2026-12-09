@@ -6,7 +6,10 @@
   "scripts": {
     "test": "node --test --test-concurrency=1 --test-timeout=11111 \"test/*.test.js\"",
     "test-some": "node --test --test-concurrency=1 --test-timeout=11111 --test-name-pattern=\"$TEST_PATTERN\" \"test/*.test.js\"",
-    "coverage": "node --test --test-concurrency=1 --test-timeout=11111 --experimental-test-coverage --test-coverage-include=transport-test.js \"test/*.test.js\""
+    "coverage": "node --test --test-concurrency=1 --test-timeout=11111 --experimental-test-coverage --test-coverage-include=transport-test.js \"test/*.test.js\"",
+    "repo-tag": "REPO_VERSION=`node -e \"console.log(require('./package').version)\"` && echo TAG: v$REPO_VERSION && git commit -a --allow-empty -m v$REPO_VERSION && git push && git tag v$REPO_VERSION && git push --tags;",
+    "repo-publish": "npm i --registry=https://registry.npmjs.org && npm run repo-publish-quick",
+    "repo-publish-quick": "npm test && npm run repo-tag && npm publish --access public --registry=https://registry.npmjs.org"
   },
   "repository": {
     "type": "git",

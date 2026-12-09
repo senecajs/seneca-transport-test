@@ -84,7 +84,7 @@ others. See [Why a conformance suite](docs/explanation/why-a-conformance-suite.m
 
 * [GitHub issues](https://github.com/senecajs/seneca-transport-test/issues)
 * The [Seneca documentation](https://senecajs.org/) and the
-  [Seneca 4 documentation](https://github.com/senecajs/seneca/tree/master/docs)
+  [Seneca 4 documentation](https://github.com/senecajs/seneca/tree/main/docs)
 * Commercial support from [Voxgig](https://www.voxgig.com)
 
 ## API

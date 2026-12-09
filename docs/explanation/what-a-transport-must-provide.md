@@ -2,7 +2,7 @@
 
 What the standard cases need from a transport plugin, and how Seneca
 core and the transport share the work. The core side is described in
-the [Seneca transport reference](https://github.com/senecajs/seneca/blob/master/docs/reference/transport.md).
+the [Seneca transport reference](https://github.com/senecajs/seneca/blob/main/docs/reference/transport.md).
 
 ## Two hook actions per type
 

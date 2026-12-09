@@ -43,7 +43,7 @@ client's.
 `act/IN` and `act/OUT` lines show each message and its reply; `act/ERR`
 lines show errors. Plain `test()` logs at level `warn`, so only
 warnings and errors are printed. The log format is described in the
-[Seneca logging reference](https://github.com/senecajs/seneca/blob/master/docs/reference/logging.md).
+[Seneca logging reference](https://github.com/senecajs/seneca/blob/main/docs/reference/logging.md).
 
 ## 3. Run one suite at a time
 
