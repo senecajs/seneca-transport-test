@@ -52,8 +52,7 @@ part of this release.
   (`npm test` used to run no test). Development dependencies `seneca`
   `^4.0.0` and `@seneca/transport` `^9.0.0` added, unused `acorn`
   removed. No `package-lock.json` or `.npmrc` is committed. Travis CI
-  configuration, the coveralls script and the `repo-tag` and
-  `repo-publish` scripts removed.
+  configuration and the coveralls script removed.
 * Documentation reorganized following the Diátaxis structure (see
   `docs/`); the package now includes `docs/` and `CHANGES.md`.
 * Without `settings.script`, a test function still creates a lab script
